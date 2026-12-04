@@ -1,297 +1,722 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Flipbook Dihapus</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#273c2f">
+<title>The Guardian Stone of Tadoy Village</title>
+
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
 
-  html, body {
-    width: 100%;
-    height: 100%;
-    min-height: 100dvh;
-  }
+:root {
+  --ink: #26352b;
+  --green: #344b3a;
+  --gold: #b18a4b;
+  --paper: #f4ead5;
+  --paper2: #eee1c6;
+}
 
-  body {
-    font-family: 'Lora', Georgia, serif;
-    background:
-      radial-gradient(circle at 50% 20%, rgba(27, 73, 92, 0.30), transparent 55%),
-      radial-gradient(circle at 50% 90%, rgba(199, 145, 58, 0.14), transparent 55%),
-      linear-gradient(170deg, #0e2834 0%, #091b24 55%, #040d12 100%);
-    color: #f4efe4;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 28px 20px;
-    overflow: hidden;
-    position: relative;
-  }
+* { box-sizing: border-box; }
 
-  /* glow lembut di belakang */
-  body::before,
-  body::after {
-    content: '';
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(100px);
-    pointer-events: none;
-    z-index: 0;
-  }
-  body::before {
-    width: 420px;
-    height: 420px;
-    top: -120px;
-    left: -100px;
-    background: radial-gradient(circle, rgba(154, 209, 204, 0.16), transparent 70%);
-    animation: floatBlob 18s ease-in-out infinite alternate;
-  }
-  body::after {
-    width: 480px;
-    height: 480px;
-    bottom: -140px;
-    right: -110px;
-    background: radial-gradient(circle, rgba(199, 145, 58, 0.16), transparent 70%);
-    animation: floatBlob 22s ease-in-out infinite alternate-reverse;
-  }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 50% 10%, #53694f, #263a2e 45%, #14251d);
+  color: #e9e4d6;
+  font-family: "DM Sans", sans-serif;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
 
-  @keyframes floatBlob {
-    0%   { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(40px, 30px) scale(1.12); }
-  }
+header {
+  text-align: center;
+  padding: 20px 12px 8px;
+}
 
-  /* ============ CARD ============ */
-  .card {
-    position: relative;
-    z-index: 2;
-    max-width: 640px;
-    width: 100%;
-    text-align: center;
-    padding: clamp(32px, 6vw, 56px) clamp(24px, 5vw, 48px);
-    border-radius: 18px;
-    background:
-      radial-gradient(circle at 50% 0%, rgba(27, 73, 92, 0.35), transparent 70%),
-      linear-gradient(170deg, rgba(14, 40, 52, 0.92), rgba(4, 13, 18, 0.92));
-    border: 1px solid rgba(199, 145, 58, 0.28);
-    box-shadow:
-      0 30px 80px -20px rgba(0, 0, 0, 0.9),
-      0 0 0 1px rgba(199, 145, 58, 0.10),
-      inset 0 0 60px rgba(0, 0, 0, 0.4);
-    animation: cardIn 1s cubic-bezier(.22,1,.36,1) both;
-  }
+.kicker {
+  font-size: 10px;
+  letter-spacing: 3.8px;
+  text-transform: uppercase;
+  color: #d6bd8b;
+}
 
-  @keyframes cardIn {
-    from { opacity: 0; transform: translateY(26px) scale(0.97); }
-    to   { opacity: 1; transform: translateY(0) scale(1); }
-  }
+header h1 {
+  font: 600 clamp(21px, 4.7vw, 33px) "Cormorant Garamond", serif;
+  margin: 6px 0 4px;
+}
 
-  /* ornamen atas */
-  .ornament {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    width: 100%;
-    max-width: 280px;
-    margin: 0 auto 26px;
-    color: #c7913a;
-    font-size: 0.8rem;
-  }
-  .ornament::before,
-  .ornament::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(154, 209, 204, 0.6), rgba(199, 145, 58, 0.8), transparent);
-  }
+header p {
+  font-size: 12px;
+  color: #c8d0c1;
+  margin: 0;
+}
 
-  /* ikon buku */
-  .book-icon {
-    width: 68px;
-    height: 68px;
-    margin: 0 auto 22px;
-    border-radius: 12px;
-    display: grid;
-    place-items: center;
-    background:
-      radial-gradient(circle at 35% 30%, rgba(154, 209, 204, 0.18), transparent 70%),
-      linear-gradient(160deg, #163a4a, #091b24);
-    border: 1.5px solid rgba(199, 145, 58, 0.45);
-    box-shadow:
-      0 10px 26px -10px rgba(0, 0, 0, 0.8),
-      0 0 24px rgba(199, 145, 58, 0.12);
-    animation: floatIcon 5s ease-in-out infinite;
-  }
+.stage {
+  width: min(93vw, 515px);
+  margin: 10px auto;
+  perspective: 1800px;
+}
 
-  .book-icon svg {
-    width: 34px;
-    height: 34px;
-    stroke: #f6dca3;
-    fill: none;
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
+.book {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 73dvh;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 22px 21px rgba(0,0,0,.36));
+}
 
-  @keyframes floatIcon {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-6px); }
-  }
+.book::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 11px;
+  background: linear-gradient(90deg,#6d512c,#d0ae72,#6a4a27);
+  z-index: 30;
+  border-radius: 5px 0 0 5px;
+}
 
-  /* eyebrow */
-  .eyebrow {
-    font-family: 'Cinzel', serif;
-    font-size: 0.66rem;
-    font-weight: 600;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    color: #c7913a;
-    margin-bottom: 18px;
-  }
+.leaf {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 850ms cubic-bezier(.22,.7,.16,1);
+  cursor: pointer;
+}
 
-  /* judul utama */
-  h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.55rem, 4.5vw, 2.35rem);
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: 0.01em;
-    color: #fff8ea;
-    margin-bottom: 22px;
-  }
+.leaf.turned {
+  transform: rotateY(-180deg);
+}
 
-  h1 .accent {
-    display: block;
-    margin-top: 10px;
-    font-style: italic;
-    font-weight: 600;
-    font-size: 0.82em;
-    color: #9ad1cc;
-    letter-spacing: 0.04em;
-  }
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  overflow: hidden;
+  border-radius: 4px 9px 9px 4px;
+}
 
-  /* paragraf */
-  p.desc {
-    font-size: clamp(0.92rem, 2.1vw, 1.02rem);
-    line-height: 1.75;
-    color: #b7c9d1;
-    margin-bottom: 10px;
-  }
+.front {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: inset 8px 0 15px rgba(80,54,28,.13);
+}
 
-  p.desc strong {
-    color: #f6dca3;
-    font-weight: 600;
-  }
+.back {
+  transform: rotateY(180deg);
+  background: var(--paper2);
+  color: var(--ink);
+}
 
-  /* badge info */
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 24px;
-    padding: 9px 18px;
-    border-radius: 99px;
-    font-family: 'Cinzel', serif;
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: #f6dca3;
-    background: rgba(199, 145, 58, 0.10);
-    border: 1px solid rgba(199, 145, 58, 0.35);
-  }
+.paper {
+  position: absolute;
+  inset: 0;
+  padding: 6.5% 7.8%;
+  overflow-y: auto;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.17),transparent 40%),
+    repeating-linear-gradient(0deg,transparent 0 27px,rgba(90,73,44,.025) 28px),
+    var(--paper);
+}
 
-  .badge .dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #c7913a;
-    box-shadow: 0 0 10px #c7913a;
-    animation: pulse 2s infinite;
-  }
+.paper::after {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border: 1px solid rgba(158,123,65,.3);
+  pointer-events: none;
+}
 
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50%      { opacity: 0.4; transform: scale(0.75); }
-  }
+.inner {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 26px;
+}
 
-  /* ornamen bawah */
-  .foot-ornament {
-    margin-top: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    color: #c7913a;
-    font-size: 0.7rem;
-    opacity: 0.7;
-  }
+.smallcaps {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #8c7141;
+}
 
-  .foot-ornament::before,
-  .foot-ornament::after {
-    content: '';
-    width: 44px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(199, 145, 58, 0.6));
-  }
+h2 {
+  font: 600 clamp(26px,5.4vw,38px)/.98 "Cormorant Garamond",serif;
+  margin: 10px 0 11px;
+  color: #344b3a;
+}
 
-  .foot-ornament::after {
-    background: linear-gradient(270deg, transparent, rgba(199, 145, 58, 0.6));
-  }
+h3 {
+  font: 600 clamp(20px,4vw,23px) "Cormorant Garamond",serif;
+  margin: 9px 0 7px;
+  color: #344b3a;
+}
 
-  /* responsive kecil */
-  @media (max-width: 480px) {
-    .card { padding: 30px 20px; }
-    .book-icon { width: 56px; height: 56px; }
-    .book-icon svg { width: 28px; height: 28px; }
-  }
+p {
+  font: 400 clamp(12.5px,1.85vw,14.5px)/1.6 "DM Sans",sans-serif;
+  margin: 0 0 11px;
+  color: #354338;
+}
 
-  @media (prefers-reduced-motion: reduce) {
-    .card, .book-icon, body::before, body::after, .badge .dot { animation: none; }
-  }
+.photo {
+  display: block;
+  width: 100%;
+  height: 185px;
+  max-height: 29vh;
+  object-fit: cover;
+  border-radius: 3px;
+  border: 4.5px solid #e2d2b4;
+  box-shadow: 0 5px 12px #6a543022;
+  margin: 8px 0 11px;
+}
+
+.rule {
+  height: 1px;
+  background: linear-gradient(90deg,transparent,#b5965d,transparent);
+  margin: 11px 0;
+}
+
+.cover,
+.cover .paper {
+  background: linear-gradient(160deg,#435b42,#263e30 55%,#172b21);
+  color: #f4ead5;
+}
+
+.cover .paper::after {
+  border: 1px solid rgba(211,181,120,.55);
+  inset: 18px;
+}
+
+.cover h2 { color: #f2e5c6; }
+.cover p { color: #d9d6c4; }
+.cover .smallcaps { color: #cbb27a; }
+
+.cover-art {
+  display: block;
+  width: 100%;
+  height: 205px;
+  max-height: 32vh;
+  object-fit: cover;
+  border-radius: 3px;
+  margin: 13px 0;
+  border: 1px solid #b69a62;
+}
+
+.cover-footer {
+  position: absolute;
+  bottom: 7%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 9.5px;
+  letter-spacing: 2px;
+  color: #d7c18e;
+}
+
+.identity {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border: 1px solid #c5aa75;
+  background: rgba(255,255,255,.22);
+}
+
+.identity div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px dashed #c4ad83;
+  font-size: 12px;
+}
+
+.identity div:last-child { border: 0; }
+.identity b { color: #344b3a; }
+
+.image-caption {
+  text-align: center;
+  font: italic 12.5px "Cormorant Garamond",serif;
+  color: #806b4a;
+  margin-bottom: 4px;
+}
+
+.page-number {
+  position: absolute;
+  bottom: 4%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: 12px "Cormorant Garamond",serif;
+  color: #8e754a;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 10px 8px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: 1px solid #bca16b;
+  background: #e8d8b7;
+  color: #26382b;
+  padding: 9px 15px;
+  border-radius: 30px;
+  font: 600 12px "DM Sans";
+  cursor: pointer;
+}
+
+button:hover { background: #f5e8ca; }
+button:disabled { opacity: .35; }
+
+.counter {
+  font-size: 11px;
+  color: #d4c8a7;
+  min-width: 75px;
+  text-align: center;
+}
+
+.hint {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #aebba9;
+  padding-bottom: 16px;
+}
+
+@media(max-width:480px) {
+  header { padding-top: 14px; }
+  .stage { width: 93vw; }
+  .paper { padding: 6.5% 7.2%; }
+  .paper::after { inset: 8.5px; }
+  .photo { height: 155px; }
+  .cover-art { height: 175px; }
+  p { line-height: 1.54; }
+  button { padding: 8.5px 14px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .leaf { transition-duration: 1ms; }
+}
 </style>
 </head>
+
 <body>
 
-  <main class="card">
+<header>
+  <div class="kicker">Folktale • Bolaang Mongondow</div>
+  <h1>The Guardian Stone of Tadoy Village</h1>
+  <p>A story about nature, unity, and gratitude</p>
+</header>
 
-    <div class="ornament"><span>✦</span></div>
+<div class="stage">
+<div class="book" id="book">
 
-    <div class="book-icon">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22V4.5z"/>
-        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-        <line x1="9" y1="7" x2="15" y2="7"/>
-        <line x1="9" y1="11" x2="13" y2="11"/>
-      </svg>
-    </div>
+<!-- COVER -->
+<div class="leaf" style="z-index:6">
+<div class="face front cover">
+<div class="paper">
+<div class="inner">
+<div class="smallcaps">A Folktale from Tadoy</div>
 
-    <p class="eyebrow">Pemberitahuan</p>
+<h2>The Guardian<br>Stone</h2>
 
-    <h1>
-      Mohon maaf flipbook ini sudah dihapus
-      oleh pemilik repo GitHub 🙏
-      <span class="accent">— halaman tidak tersedia —</span>
-    </h1>
+<p style="font:italic 19px 'Cormorant Garamond'">
+of Tadoy Village
+</p>
 
-    <p class="desc">
-      File flipbook yang sebelumnya tersedia di tautan ini sudah <strong>dihapus permanen</strong> dari repositori GitHub oleh pemiliknya.
-    </p>
-    <p class="desc">
-      Jika kamu pemilik konten dan ingin memulihkannya, silakan hubungi pembuat repo. Terima kasih sudah berkunjung.
-    </p>
+<img class="cover-art"
+src="https://raw.githubusercontent.com/fengbotbotfeng-byte/urlgambar5/main/IMG-20261124-WA9811.jpg">
 
-    <div class="badge">
-      <span class="dot"></span>
-      <span>404 · Konten Tidak Ditemukan</span>
-    </div>
+<div class="rule"></div>
 
-    <div class="foot-ornament"><span>✦</span></div>
+<p style="text-align:center;letter-spacing:2px;font-size:10px">
+BOLAANG MONGONDOW • INDONESIA
+</p>
 
-  </main>
+<div class="cover-footer">TURN THE PAGE TO BEGIN</div>
+</div>
+</div>
+</div>
+
+<div class="face back">
+<div class="paper">
+<div class="inner">
+<div class="smallcaps">A story kept alive</div>
+<h3>Folktales remind us…</h3>
+
+<p>
+That the places we call home are cared for by the people who live there—through kindness, respect, and working together.
+</p>
+
+<img class="photo" src="https://raw.githubusercontent.com/fengbotbotfeng-byte/urlgambar5/main/IMG-20261124-WA9295.jpg">
+
+<p class="image-caption">A glimpse of the land and its stories.</p>
+<div class="page-number">1</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- INTRODUCTION -->
+<div class="leaf" style="z-index:5">
+<div class="face front">
+<div class="paper">
+<div class="inner">
+
+<div class="smallcaps">Reader & storyteller</div>
+<h2 style="font-size:31px">This Book Belongs To</h2>
+
+<div class="identity">
+<div><span>Student</span><b>Muhammad Mahfudzi</b></div>
+<div><span>Class</span><b>XI-D</b></div>
+<div><span>Subject</span><b>English</b></div>
+<div><span>Teacher</span><b>Diawaty Udang</b></div>
+</div>
+
+<div class="rule"></div>
+
+<h3>Introduction</h3>
+
+<p>
+Long ago, in a small village called Tadoy, Bolaang Mongondow, there lived a simple, friendly, and helpful community. The village was surrounded by lush trees, hills, and beautiful natural scenery. The villagers made their living from farming and always valued togetherness.
+</p>
+
+<p>
+It was said that near the forest not far from the village, there stood a large stone believed to be the guardian of the village.
+</p>
+
+<div class="page-number">2</div>
+</div>
+</div>
+</div>
+
+<div class="face back">
+<div class="paper">
+<div class="inner">
+
+<div class="smallcaps">Chapter I • The drought</div>
+<h2>The Dry Season</h2>
+
+<img class="photo" src="https://raw.githubusercontent.com/fengbotbotfeng-byte/urlgambar5/main/IMG-20261124-WA7237.jpg">
+
+<p>
+Long ago, Tadoy Village experienced a very long dry season. The river began to dry up, crops withered, and the villagers struggled to find water for their daily needs.
+</p>
+
+<p>
+A young man named Togop felt sad seeing his village in such a condition. He decided to go into the forest to search for a source of water.
+</p>
+
+<div class="page-number">3</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- MOTHER'S ADVICE -->
+<div class="leaf" style="z-index:4">
+<div class="face front">
+<div class="paper">
+<div class="inner">
+
+<div class="smallcaps">Chapter II • A mother's advice</div>
+<h2>Into the Forest</h2>
+
+<img class="photo" src="https://raw.githubusercontent.com/fengbotbotfeng-byte/urlgambar5/main/IMG-20261124-WA5060.jpg">
+
+<p>
+Before leaving, his mother reminded him not to harm nature and to always respect whatever he encountered in the forest.
+</p>
+
+<p>
+Togop listened carefully. He walked beneath the tall trees, searching patiently, while keeping his mother's words close to his heart.
+</p>
+
+<div class="page-number">4</div>
+</div>
+</div>
+</div>
+
+<div class="face back">
+<div class="paper">
+<div class="inner">
+
+<div class="smallcaps">Chapter III • The discovery</div>
+<h2>A Hidden Spring</h2>
+
+<img class="photo" src="https://raw.githubusercontent.com/fengbotbotfeng-byte/urlgambar5/main/IMG-20261124-WA5014.jpg">
+
+<p>
+Deep in the forest, Togop found a clear source of water flowing near a large stone. He was amazed and grateful. He hurried back to the village to tell everyone what he had discovered.
+</p>
+
+<p>
+The villagers were filled with hope. Together, they planned to bring the water safely to their homes and gardens.
+</p>
+
+<div class="page-number">5</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- WORKING TOGETHER -->
+<div class="leaf" style="z-index:3">
+<div class="face front">
+<div class="paper">
+<div class="inner">
+
+<div class="smallcaps">Chapter IV • Working together</div>
+<h2>Water for Everyone</h2>
+
+<img class="photo" src="https://raw.githubusercontent.com/fengbotbotfeng-byte/urlgambar5/main/IMG-20261124-WA9295.jpg">
+
+<p>
+The people of Tadoy then worked together to build a simple channel to carry the water into their village. The gardens became fertile again, the plants grew green, and life slowly returned to normal.
+</p>
+
+<p>
+Everyone shared the work. Their cooperation made the village stronger and brought joy back to the community.
+</p>
+
+<div class="page-number">6</div>
+</div>
+</div>
+</div>
+
+<div class="face back">
+<div class="paper">
+<div class="inner">
+
+<div class="smallcaps">Chapter V • The guardian's message</div>
+<h2>A Voice in the Night</h2>
+
+<p>
+However, the mysterious voice was heard once more that night.
+</p>
+
+<blockquote style="font:italic 19px 'Cormorant Garamond';color:#536447;border-left:2px solid #b18a4b;padding-left:14px;margin:17px 4px">
+“Protect this source of water. Do not be greedy, do not destroy the forest, and never forget the importance of unity.”
+</blockquote>
+
+<p>
+From that day on, the people of Tadoy always protected the forest, cared for the water source, and helped one another. The large stone became a symbol of unity and a reminder that nature must be protected.
+</p>
+
+<div class="page-number">7</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- CONCLUSION + BACK COVER -->
+<div class="leaf" style="z-index:2">
+<div class="face front">
+<div class="paper">
+<div class="inner">
+
+<div class="smallcaps">Conclusion</div>
+<h2>A Legacy of Unity</h2>
+
+<p>
+As time passed, the story of the Guardian Stone of Tadoy Village was passed down from generation to generation. The villagers believed that their village would continue to prosper as long as they lived in harmony and protected nature.
+</p>
+
+<p>
+This story teaches us that a village's greatest treasure is not only its land and crops, but also its unity, compassion, and gratitude to God.
+</p>
+
+<div class="rule"></div>
+
+<img class="photo" src="https://raw.githubusercontent.com/fengbotbotfeng-byte/urlgambar5/main/IMG-20261124-WA7237.jpg">
+
+<p class="image-caption">
+May we always care for nature and each other.
+</p>
+
+<div class="page-number">8</div>
+</div>
+</div>
+</div>
+
+<div class="face back cover">
+<div class="paper">
+<div class="inner" style="text-align:center;padding-top:15%">
+
+<div class="smallcaps">The end</div>
+
+<h2 style="font-size:35px">
+Thank You<br>for Reading
+</h2>
+
+<div class="rule"></div>
+
+<p style="font:italic 19px 'Cormorant Garamond'">
+“Protect nature.<br>Keep unity alive.”
+</p>
+
+<p style="margin-top:26px;font-size:10.5px;letter-spacing:2px">
+A FOLKTALE OF TADOY VILLAGE
+</p>
+
+<div style="font-size:32px;margin-top:22px">❧</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="controls">
+<button id="prev">← Back</button>
+<div class="counter" id="counter">Cover</div>
+<button id="next">Next →</button>
+<button id="sound">🔊 Sound on</button>
+</div>
+
+<div class="hint">
+TAP THE BOOK • SWIPE • USE ← → KEYS
+</div>
+
+<script>
+(() => {
+const leaves = [...document.querySelectorAll('.leaf')];
+const next = document.getElementById('next');
+const prev = document.getElementById('prev');
+const counter = document.getElementById('counter');
+const soundBtn = document.getElementById('sound');
+const book = document.getElementById('book');
+
+let current = 0;
+let soundOn = true;
+let audioContext = null;
+
+function update() {
+  leaves.forEach((leaf, i) => {
+    leaf.classList.toggle('turned', i < current);
+    leaf.style.zIndex = i < current ? i + 1 : leaves.length - i;
+  });
+
+  prev.disabled = current === 0;
+  next.disabled = current === leaves.length;
+
+  counter.textContent =
+    current === 0 ? 'Cover' :
+    current === leaves.length ? 'The End' :
+    `Page ${current} / ${leaves.length}`;
+}
+
+function paperSound() {
+  if (!soundOn) return;
+
+  try {
+    audioContext = audioContext ||
+      new (window.AudioContext || window.webkitAudioContext)();
+
+    if (audioContext.state === 'suspended')
+      audioContext.resume();
+
+    const duration = 0.17;
+    const sampleRate = audioContext.sampleRate;
+    const buffer = audioContext.createBuffer(
+      1, Math.floor(sampleRate * duration), sampleRate
+    );
+
+    const data = buffer.getChannelData(0);
+
+    for (let i = 0; i < data.length; i++) {
+      const fade = 1 - i / data.length;
+      data[i] = (Math.random() * 2 - 1) * fade * fade;
+    }
+
+    const source = audioContext.createBufferSource();
+    source.buffer = buffer;
+
+    const filter = audioContext.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = 1200;
+    filter.Q.value = 0.7;
+
+    const gain = audioContext.createGain();
+    gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+      0.09, audioContext.currentTime + 0.015
+    );
+    gain.gain.exponentialRampToValueAtTime(
+      0.0001, audioContext.currentTime + duration
+    );
+
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioContext.destination);
+    source.start();
+
+  } catch (error) {}
+}
+
+function turn(direction) {
+  const target = current + direction;
+
+  if (target < 0 || target > leaves.length) return;
+
+  current = target;
+  paperSound();
+  update();
+}
+
+next.onclick = () => turn(1);
+prev.onclick = () => turn(-1);
+
+soundBtn.onclick = () => {
+  soundOn = !soundOn;
+  soundBtn.textContent = soundOn ? '🔊 Sound on' : '🔇 Sound off';
+};
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') turn(1);
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') turn(-1);
+});
+
+let startX = 0;
+let startY = 0;
+
+book.addEventListener('touchstart', e => {
+  startX = e.changedTouches[0].clientX;
+  startY = e.changedTouches[0].clientY;
+}, {passive:true});
+
+book.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - startX;
+  const dy = e.changedTouches[0].clientY - startY;
+
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+    turn(dx < 0 ? 1 : -1);
+  }
+}, {passive:true});
+
+book.addEventListener('click', e => {
+  if (e.target.closest('button')) return;
+
+  const rect = book.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+
+  if (x > rect.width * 0.62) turn(1);
+  else if (x < rect.width * 0.38) turn(-1);
+});
+
+update();
+})();
+</script>
 
 </body>
 </html>
